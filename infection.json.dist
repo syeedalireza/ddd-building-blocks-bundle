@@ -1,0 +1,25 @@
+{
+    "$schema": "vendor/infection/infection/resources/schema.json",
+    "source": {
+        "directories": [
+            "src"
+        ]
+    },
+    "logs": {
+        "text": "infection.log",
+        "badge": {
+            "branch": "main"
+        }
+    },
+    "mutators": {
+        "@default": true
+    },
+    "minMsi": 90,
+    "minCoveredMsi": 95,
+    "phpUnit": {
+        "configDir": "."
+    },
+    "timeout": 10,
+    "testFramework": "phpunit",
+    "bootstrap": "vendor/autoload.php"
+}

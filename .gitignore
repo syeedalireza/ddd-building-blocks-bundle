@@ -1,0 +1,41 @@
+# Dependencies
+/vendor/
+composer.lock
+
+# Testing
+/.phpunit.cache
+/coverage/
+.phpunit.result.cache
+infection.log
+phpunit.xml
+
+# Static Analysis
+/.psalm
+psalm.xml
+
+# IDE
+/.idea/
+/.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+/build/
+/dist/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# PHPBench
+/.phpbench/
+
+# Cache
+/var/
+/cache/

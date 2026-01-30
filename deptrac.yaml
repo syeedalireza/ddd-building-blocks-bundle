@@ -1,0 +1,60 @@
+deptrac:
+  paths:
+    - ./src
+
+  layers:
+    - name: ValueObject
+      collectors:
+        - type: directory
+          value: src/ValueObject/.*
+
+    - name: Aggregate
+      collectors:
+        - type: directory
+          value: src/Aggregate/.*
+
+    - name: DomainEvent
+      collectors:
+        - type: directory
+          value: src/DomainEvent/.*
+
+    - name: Specification
+      collectors:
+        - type: directory
+          value: src/Specification/.*
+
+    - name: Repository
+      collectors:
+        - type: directory
+          value: src/Repository/.*
+
+    - name: Collection
+      collectors:
+        - type: directory
+          value: src/Collection/.*
+
+    - name: Bundle
+      collectors:
+        - type: directory
+          value: src/DependencyInjection/.*
+        - type: className
+          value: Syeedalireza\\DDDBundle\\DDDBuildingBlocksBundle
+
+  ruleset:
+    ValueObject: ~
+    Aggregate:
+      - ValueObject
+      - DomainEvent
+    DomainEvent: ~
+    Specification: ~
+    Repository:
+      - Aggregate
+    Collection:
+      - ValueObject
+    Bundle:
+      - ValueObject
+      - Aggregate
+      - DomainEvent
+      - Specification
+      - Repository
+      - Collection
